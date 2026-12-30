@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISD Student Gate Pass — International School of Dumka</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f4f7f5;
+      --card: #ffffff;
+      --border: #d8e2dc;
+      --foreground: #111827;
+      --muted-foreground: #4b5563;
+    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .isd-green { background-color: #0A5C36; color: #ffffff; }
+    .isd-green-dark { background-color: #064226; color: #ffffff; }
+    .isd-yellow { background-color: #E6A117; color: #111827; }
+    .isd-green-text { color: #0A5C36; }
+    .isd-border-green { border-color: #0A5C36; }
+    canvas#sigCanvas { touch-action: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-4xl mx-auto p-3 sm:p-5 space-y-4">
+    <!-- TOP ISD BRAND BAR -->
+    <header class="isd-green rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <img
+          src="data:image/jpeg;base64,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"
+          alt="ISD Logo"
+          class="w-12 h-12 rounded-xl bg-white p-1 object-contain shrink-0"
+        />
+        <div class="min-w-0">
+          <h1 id="hdrTitle" class="text-lg font-extrabold leading-tight truncate">ISD Student Gate Pass</h1>
+          <p id="hdrSub" class="text-xs text-[#E6A117] font-semibold truncate">International School of Dumka • Truth, Harmony &amp; Excellence</p>
+          <p id="istClock" class="text-xs opacity-90 font-mono mt-0.5"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <select id="staffSelect" class="text-xs font-semibold rounded-lg px-2.5 py-1.5 bg-white text-gray-900 border-0"></select>
+        <button id="langBtn" class="isd-yellow text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">हिंदी</button>
+        <button id="offlineBtn" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white cursor-pointer">Online</button>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="flex gap-1.5 overflow-x-auto pb-1 whitespace-nowrap" id="navTabs">
+      <button data-tab="dashboard" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">Dashboard</button>
+      <button data-tab="checkout" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">Check-Out</button>
+      <button data-tab="checkin" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">Check-In</button>
+      <button data-tab="visitors" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">Visitors</button>
+      <button data-tab="overdue" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">Not Returned (6 PM)</button>
+      <button data-tab="students" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">Students</button>
+      <button data-tab="reports" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">Reports</button>
+      <button data-tab="settings" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">Settings</button>
+    </nav>
+
+    <!-- TOAST BANNER -->
+    <div id="toast" class="hidden rounded-xl px-4 py-2.5 text-xs font-bold"></div>
+
+    <!-- MAIN PANEL -->
+    <main id="appView" class="space-y-4"></main>
+    <footer class="text-center text-xs text-[var(--muted-foreground)] pt-2 pb-6 space-y-1">
+      <div>International School of Dumka &bull; ISD Student Gate Pass (Simple Offline Edition)</div>
+      <div>
+        <a href="https://github.com/kkundankumar73-a11y/isd-student-gate-pass/releases/download/v1.0.0/ISD-Student-Gate-Pass-v1.0.0.apk"
+           class="font-bold isd-green-text underline">
+          Download Android APK (v1.0.0)
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- DIGITAL GATE PASS MODAL -->
+  <div id="passModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-md w-full overflow-hidden shadow-xl">
+      <div class="isd-green p-4 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-extrabold text-[#E6A117]">DIGITAL GATE PASS</div>
+          <div id="modalPassNo" class="text-base font-bold"></div>
+        </div>
+        <button onclick="closePassModal()" class="text-white text-lg font-bold px-2 cursor-pointer">&times;</button>
+      </div>
+      <div id="modalPassBody" class="p-4 text-xs space-y-2"></div>
+      <div class="p-3 border-t border-[var(--border)] flex justify-end">
+        <button onclick="closePassModal()" class="isd-green px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'isd_gate_pass_simple_v1';
+
+    const DEFAULT_STATE = {
+      lang: 'en',
+      offline: false,
+      reminderHour: 18,
+      reminderMinute: 0,
+      simHourOverride: null,
+      seq: 100,
+      currentStaffId: 'st_guard1',
+      staff: [
+        { id: 'st_admin', name: 'Dr. R. K. Verma (Principal)', role: 'Super Admin', pin: '1111' },
+        { id: 'st_guard1', name: 'Ramesh Yadav (Main Gate Guard)', role: 'Security Guard', pin: '2222' },
+        { id: 'st_warden', name: 'Anil Kumar Murmu (Hostel Warden)', role: 'Hostel Warden', pin: '3333' },
+        { id: 'st_rec', name: 'Priya Kumari (Reception)', role: 'Reception', pin: '4444' },
+        { id: 'st_mgmt', name: 'Sanjay Singh (Management)', role: 'Management', pin: '5555' },
+      ],
+      purposes: [
+        { id: 'market', en: 'Market', hi: 'बाजार', reminder: true, isHome: false },
+        { id: 'home', en: 'Home', hi: 'घर', reminder: false, isHome: true },
+        { id: 'medical', en: 'Medical / Hospital', hi: 'चिकित्सा / अस्पताल', reminder: true, isHome: false },
+        { id: 'personal', en: 'Personal Work', hi: 'व्यक्तिगत कार्य', reminder: true, isHome: false },
+        { id: 'religious', en: 'Religious Visit', hi: 'धार्मिक यात्रा', reminder: true, isHome: false },
+        { id: 'official', en: 'School Official Work', hi: 'विद्यालय आधिकारिक कार्य', reminder: true, isHome: false },
+        { id: 'other', en: 'Other', hi: 'अन्य', reminder: true, isHome: false },
+      ],
+      students: [
+        {
+          id: 'stu_1', name: 'Aarav Kumar', roll: 'BH-101', adm: 'ISD-2024-0101', cls: 'Class 9-A',
+          hostel: 'Boys Hostel', father: 'Rajesh Kumar', mother: 'Sunita Devi', mobile: '9835112233',
+          address: 'Dudhani, Dumka', active: true,
+          guardians: [
+            { name: 'Rajesh Kumar', relation: 'Father', mobile: '9835112233', approved: true },
+            { name: 'Sunita Devi', relation: 'Mother', mobile: '9835112234', approved: true },
+          ],
+        },
+        {
+          id: 'stu_2', name: 'Ananya Kumari', roll: 'GH-201', adm: 'ISD-2024-0201', cls: 'Class 10-A',
+          hostel: 'Girls Hostel', father: 'Manoj Prasad', mother: 'Kavita Prasad', mobile: '9431223344',
+          address: 'Naya Bazar, Dumka', active: true,
+          guardians: [
+            { name: 'Manoj Prasad', relation: 'Father', mobile: '9431223344', approved: true },
+            { name: 'Kavita Prasad', relation: 'Mother', mobile: '9431223345', approved: true },
+          ],
+        },
+        {
+          id: 'stu_3', name: 'Rohan Soren', roll: 'BH-102', adm: 'ISD-2023-0145', cls: 'Class 11-Science',
+          hostel: 'Boys Hostel', father: 'Babu Lal Soren', mother: 'Malti Soren', mobile: '9934556677',
+          address: 'Shikaripara, Dumka', active: true,
+          guardians: [
+            { name: 'Babu Lal Soren', relation: 'Father', mobile: '9934556677', approved: true },
+            { name: 'Deepak Soren', relation: 'Authorised Guardian', mobile: '9934556679', approved: true },
+          ],
+        },
+        {
+          id: 'stu_4', name: 'Shreya Mandal', roll: 'GH-202', adm: 'ISD-2025-0088', cls: 'Class 8-B',
+          hostel: 'Girls Hostel', father: 'Prakash Mandal', mother: 'Rekha Mandal', mobile: '8210445566',
+          address: 'Jamtara Road, Dumka', active: true,
+          guardians: [
+            { name: 'Prakash Mandal', relation: 'Father', mobile: '8210445566', approved: true },
+          ],
+        },
+        {
+          id: 'stu_5', name: 'Aditya Raj', roll: 'BH-103', adm: 'ISD-2023-0062', cls: 'Class 12-Commerce',
+          hostel: 'Boys Hostel', father: 'Vikash Jha', mother: 'Meena Jha', mobile: '7004889900',
+          address: 'Deoghar Road, Dumka', active: true,
+          guardians: [
+            { name: 'Vikash Jha', relation: 'Father', mobile: '7004889900', approved: true },
+          ],
+        },
+      ],
+      transactions: [],
+      visitors: [],
+      notifications: [],
+    };
+
+    let state = loadState();
+    let activeTab = 'dashboard';
+    let selectedCheckoutStudentId = null;
+    let selectedPurposeId = 'market';
+    let managementApprovedBy = '';
+    let sigHasInk = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function nowIst() {
+      const d = new Date();
+      const istMs = d.getTime() + d.getTimezoneOffset() * 60000 + 5.5 * 3600000;
+      const ist = new Date(istMs);
+      if (state.simHourOverride !== null) {
+        ist.setHours(state.simHourOverride, 5, 0, 0);
+      }
+      return ist;
+    }
+
+    function fmtIst(dt) {
+      return dt.toLocaleString('en-IN', {
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', hour12: true,
+      }) + ' IST';
+    }
+
+    function currentStaff() {
+      return state.staff.find(s => s.id === state.currentStaffId) || state.staff[0];
+    }
+
+    function isOverdue(tx) {
+      if (tx.checkinTime) return false;
+      if (!tx.requiresReminder || tx.isHome) return false;
+      if (tx.overdueFlagged) return true;
+      const now = nowIst();
+      return now.getHours() > state.reminderHour ||
+        (now.getHours() === state.reminderHour && now.getMinutes() >= state.reminderMinute);
+    }
+
+    function matchGuardian(stu, name, mobile) {
+      const cleanM = (mobile || '').replace(/\D/g, '');
+      const cleanN = (name || '').trim().toLowerCase();
+      return (stu.guardians || []).find(g => {
+        if (!g.approved) return false;
+        const gm = g.mobile.replace(/\D/g, '');
+        const gn = g.name.toLowerCase();
+        return cleanM && gm.endsWith(cleanM.slice(-10)) && cleanN && (gn.includes(cleanN) || cleanN.includes(gn));
+      });
+    }
+
+    function showToast(msg, tone = 'green') {
+      const el = document.getElementById('toast');
+      el.className = 'rounded-xl px-4 py-2.5 text-xs font-bold ' + (
+        tone === 'red' ? 'bg-red-600 text-white' :
+        tone === 'orange' ? 'bg-orange-600 text-white' :
+        'isd-green text-white'
+      );
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 4500);
+    }
+
+    function openPassModal(tx) {
+      document.getElementById('modalPassNo').textContent = tx.passNo;
+      document.getElementById('modalPassBody').innerHTML = `
+        <div class="grid grid-cols-2 gap-1.5">
+          <div class="text-[var(--muted-foreground)]">Student</div><div class="font-bold">${tx.studentName} (${tx.roll})</div>
+          <div class="text-[var(--muted-foreground)]">Class</div><div class="font-bold">${tx.cls}</div>
+          <div class="text-[var(--muted-foreground)]">Purpose</div><div class="font-bold">${tx.purpose}</div>
+          <div class="text-[var(--muted-foreground)]">Accompanying</div><div class="font-bold">${tx.goingAlone ? 'GOING HOME ALONE' : tx.personName + ' (' + tx.relation + ')'}</div>
+          <div class="text-[var(--muted-foreground)]">Mobile</div><div class="font-bold">${tx.mobile}</div>
+          <div class="text-[var(--muted-foreground)]">Checkout Time</div><div class="font-bold">${tx.checkoutLabel}</div>
+          <div class="text-[var(--muted-foreground)]">6 PM Reminder</div><div class="font-bold">${tx.requiresReminder ? 'ACTIVE (6:00 PM IST)' : 'OFF (Home)'}</div>
+          <div class="text-[var(--muted-foreground)]">Staff</div><div class="font-bold">${tx.checkoutStaff}</div>
+          ${tx.approvedBy ? `<div class="text-[var(--muted-foreground)]">Approved By</div><div class="font-bold text-emerald-600">${tx.approvedBy}</div>` : ''}
+        </div>
+      `;
+      document.getElementById('passModal').classList.remove('hidden');
+    }
+    window.closePassModal = () => document.getElementById('passModal').classList.add('hidden');
+
+    function renderHeader() {
+      const hi = state.lang === 'hi';
+      document.getElementById('hdrTitle').textContent = hi ? 'ISD छात्र गेट पास' : 'ISD Student Gate Pass';
+      document.getElementById('hdrSub').textContent = hi
+        ? 'इंटरनेशनल स्कूल ऑफ दुमका • सत्य, सद्भाव और उत्कृष्टता'
+        : 'International School of Dumka • Truth, Harmony & Excellence';
+      document.getElementById('langBtn').textContent = hi ? 'English' : 'हिंदी';
+      document.getElementById('istClock').textContent = fmtIst(nowIst()) + (state.simHourOverride !== null ? ' [Simulated 6 PM]' : '');
+      const offBtn = document.getElementById('offlineBtn');
+      const pending = state.transactions.filter(t => t.pendingOffline).length;
+      offBtn.textContent = state.offline ? `Offline (${pending})` : (pending ? `Sync (${pending})` : 'Online');
+
+      const sel = document.getElementById('staffSelect');
+      sel.innerHTML = state.staff.map(s => `<option value="${s.id}" ${s.id === state.currentStaffId ? 'selected' : ''}>${s.name}</option>`).join('');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === activeTab;
+        btn.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer border ' + (
+          active
+            ? 'isd-green border-transparent'
+            : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)]'
+        );
+      });
+    }
+
+    function render() {
+      renderHeader();
+      const root = document.getElementById('appView');
+      if (activeTab === 'dashboard') renderDashboard(root);
+      else if (activeTab === 'checkout') renderCheckout(root);
+      else if (activeTab === 'checkin') renderCheckin(root);
+      else if (activeTab === 'visitors') renderVisitors(root);
+      else if (activeTab === 'overdue') renderOverdue(root);
+      else if (activeTab === 'students') renderStudents(root);
+      else if (activeTab === 'reports') renderReports(root);
+      else if (activeTab === 'settings') renderSettings(root);
+    }
+
+    function renderDashboard(root) {
+      const activeStudents = state.students.filter(s => s.active);
+      const hostelCount = activeStudents.filter(s => s.hostel !== 'Day Scholar').length;
+      const outside = state.transactions.filter(t => !t.checkinTime);
+      const insideCount = Math.max(0, activeStudents.length - outside.length);
+      const overdue = outside.filter(isOverdue);
+      const goneHome = outside.filter(t => t.isHome).length;
+      const goneMarket = outside.filter(t => t.purpose.toLowerCase().includes('market')).length;
+      const goneMedical = outside.filter(t => t.purpose.toLowerCase().includes('medical')).length;
+      const visInside = state.visitors.filter(v => !v.exitTime).length;
+      const checkoutsToday = state.transactions.length;
+      const checkinsToday = state.transactions.filter(t => !!t.checkinTime).length;
+
+      root.innerHTML = `
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="switchTab('checkout')" class="bg-red-600 hover:bg-red-700 text-white rounded-2xl p-4 text-left shadow-sm cursor-pointer">
+            <div class="text-base font-extrabold">CHECK-OUT</div>
+            <div class="text-xs opacity-90">Student Leaving Campus</div>
+          </button>
+          <button onclick="switchTab('checkin')" class="bg-emerald-700 hover:bg-emerald-800 text-white rounded-2xl p-4 text-left shadow-sm cursor-pointer">
+            <div class="text-base font-extrabold">CHECK-IN</div>
+            <div class="text-xs opacity-90">Student Returning to Campus</div>
+          </button>
+        </div>
+
+        ${overdue.length > 0 ? `
+          <div onclick="switchTab('overdue')" class="cursor-pointer bg-orange-500/15 border-2 border-orange-500 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-extrabold text-orange-600">ALERT: STUDENTS NOT RETURNED BY 6:00 PM IST (${overdue.length})</div>
+              <div class="text-xs mt-0.5">${overdue.map(t => t.studentName + ' (' + t.roll + ' - ' + t.purpose + ')').join(', ')}</div>
+            </div>
+            <span class="text-xs font-extrabold text-orange-600">View &rarr;</span>
+          </div>
+        ` : ''}
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          ${statTile('Inside Campus', insideCount, 'text-emerald-600')}
+          ${statTile('Outside Campus', outside.length, 'text-red-600')}
+          ${statTile('Not Returned 6 PM', overdue.length, 'text-orange-600')}
+          ${statTile('Visitors Inside', visInside, 'text-blue-600')}
+          ${statTile('Hostel Students', hostelCount, 'isd-green-text')}
+          ${statTile('Gone Home', goneHome, 'text-teal-600')}
+          ${statTile('Gone to Market', goneMarket, 'text-amber-600')}
+          ${statTile('Medical Visits', goneMedical, 'text-rose-600')}
+          ${statTile('Check-Outs Today', checkoutsToday, 'text-[var(--foreground)]')}
+          ${statTile('Check-Ins Today', checkinsToday, 'text-emerald-600')}
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs">
+            <span class="font-bold">Smart 6:00 PM IST Reminder Test:</span>
+            Check out a student to <b>Market</b> (reminder ON) and another to <b>Home</b> (reminder OFF), then simulate 6:00 PM IST.
+          </div>
+          <div class="flex gap-2">
+            <button onclick="simulate6Pm()" class="isd-yellow text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">Simulate 6:00 PM Check</button>
+            ${state.simHourOverride !== null ? `<button onclick="resetClock()" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-[var(--border)] cursor-pointer">Reset Live Clock</button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function statTile(label, val, colorCls) {
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-xl font-extrabold tabular-nums ${colorCls}">${val}</div>
+          <div class="text-xs text-[var(--muted-foreground)] font-semibold truncate">${label}</div>
+        </div>
+      `;
+    }
+
+    function renderCheckout(root) {
+      const stu = state.students.find(s => s.id === selectedCheckoutStudentId);
+      const purpose = state.purposes.find(p => p.id === selectedPurposeId) || state.purposes[0];
+
+      if (!stu) {
+        root.innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <div class="text-sm font-extrabold">Step 1: Search Student by Hostel Roll No or Name</div>
+            <input id="coSearch" oninput="filterCoList(this.value)" placeholder="Type BH-101, GH-201, Aarav..." class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs" />
+            <div id="coList" class="space-y-2"></div>
+          </div>
+        `;
+        filterCoList('');
+        return;
+      }
+
+      const defaultG = stu.guardians[0] || { name: '', mobile: '', relation: 'Father' };
+      root.innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+            <div>
+              <div class="text-base font-extrabold">${stu.name} (${stu.roll})</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${stu.cls} • ${stu.hostel} • Father: ${stu.father} • Mother: ${stu.mother}</div>
+            </div>
+            <button onclick="selectedCheckoutStudentId=null;managementApprovedBy='';render();" class="text-xs font-bold underline cursor-pointer">Change</button>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold mb-1.5">Authorised Parents (Tap to autofill):</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${stu.guardians.filter(g => g.approved).map(g => `
+                <button onclick="fillGuardian('${g.name.replace(/'/g, "\\'")}','${g.mobile}','${g.relation}')" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-600/15 text-emerald-700 border border-emerald-600/30 cursor-pointer">
+                  &#10003; ${g.name} (${g.relation}) • ${g.mobile}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold mb-1.5">Purpose of Leaving Campus:</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${state.purposes.map(p => `
+                <button onclick="selectedPurposeId='${p.id}';render();" class="text-xs font-bold px-3 py-1.5 rounded-full cursor-pointer border ${p.id === purpose.id ? 'isd-yellow border-transparent' : 'bg-[var(--background)] border-[var(--border)]'}">
+                  ${state.lang === 'hi' ? p.hi : p.en}
+                </button>
+              `).join('')}
+            </div>
+            <div class="text-xs mt-1.5 font-bold ${purpose.reminder ? 'text-orange-600' : 'text-emerald-600'}">
+              ${purpose.reminder ? '&#9200; 6:00 PM IST Return Reminder: REQUIRED' : '&#10003; Going Home: 6:00 PM Return Reminder automatically OFF'}
+            </div>
+          </div>
+
+          <label class="flex items-start gap-2 p-3 rounded-xl bg-amber-500/10 border border-amber-500/40 cursor-pointer">
+            <input id="aloneCheck" type="checkbox" onchange="toggleAloneUi()" class="mt-0.5" />
+            <div class="text-xs">
+              <div class="font-extrabold">STUDENT IS GOING HOME ALONE</div>
+              <div class="text-[var(--muted-foreground)]">No parent photo required. Requires prior parental consent &amp; management approval.</div>
+            </div>
+          </label>
+
+          <div id="aloneFields" class="hidden space-y-2 p-3 rounded-xl border border-[var(--border)]">
+            <label class="flex items-center gap-2 text-xs font-semibold">
+              <input id="consentCheck" type="checkbox" />
+              Prior Parental Consent / Approved School Permission Verified
+            </label>
+            <div class="flex items-center gap-2">
+              <input id="alonePin" type="password" placeholder="Management PIN (1111 or 5555)" class="flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs" />
+              <button onclick="approvePin('alonePin')" class="isd-green text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">Approve</button>
+            </div>
+            <div id="aloneApprovedTag" class="text-xs font-bold text-emerald-600">${managementApprovedBy ? 'Approved by ' + managementApprovedBy : ''}</div>
+          </div>
+
+          <div id="guardianFields" class="grid sm:grid-cols-3 gap-2">
+            <select id="coRelation" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs">
+              ${['Father','Mother','Brother / Sister','Grandfather / Grandmother','Authorised Guardian','Other Person'].map(r => `<option ${r === defaultG.relation ? 'selected' : ''}>${r}</option>`).join('')}
+            </select>
+            <input id="coPerson" value="${defaultG.name}" oninput="checkGuardianLive()" placeholder="Collecting Person Name" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs" />
+            <input id="coMobile" value="${defaultG.mobile}" oninput="checkGuardianLive()" placeholder="Mobile Number" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs" />
+          </div>
+
+          <div id="guardianVerifyBox" class="rounded-xl p-3 text-xs font-bold"></div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold">Digital Signature (Draw with finger / mouse)</span>
+              <button onclick="clearSig()" class="text-xs underline cursor-pointer">Clear</button>
+            </div>
+            <canvas id="sigCanvas" width="520" height="100" class="w-full h-24 bg-white rounded-xl border border-[var(--border)]"></canvas>
+          </div>
+
+          <button onclick="submitCheckout()" class="w-full isd-green py-3 rounded-xl text-xs font-extrabold cursor-pointer">
+            Confirm Check-Out &amp; Generate Digital Gate Pass
+          </button>
+        </div>
+      `;
+      initSignaturePad();
+      checkGuardianLive();
+    }
+
+    window.filterCoList = (q) => {
+      const box = document.getElementById('coList');
+      if (!box) return;
+      const term = (q || '').trim().toLowerCase();
+      const list = state.students.filter(s => s.active && (
+        !term || s.roll.toLowerCase().includes(term) || s.name.toLowerCase().includes(term) || s.cls.toLowerCase().includes(term)
+      ));
+      box.innerHTML = list.map(s => {
+        const out = state.transactions.find(t => t.studentId === s.id && !t.checkinTime);
+        return `
+          <div onclick="selectedCheckoutStudentId='${s.id}';managementApprovedBy='';render();" class="p-3 rounded-xl border border-[var(--border)] hover:border-emerald-600 flex items-center justify-between cursor-pointer">
+            <div>
+              <div class="text-xs font-extrabold">${s.name} (${s.roll})</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${s.cls} • ${s.hostel} • Father: ${s.father}</div>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${out ? 'bg-red-600/15 text-red-600' : 'bg-emerald-600/15 text-emerald-700'}">
+              ${out ? 'ALREADY OUT' : 'Select'}
+            </span>
+          </div>
+        `;
+      }).join('');
+    };
+
+    window.fillGuardian = (name, mobile, rel) => {
+      document.getElementById('aloneCheck').checked = false;
+      toggleAloneUi();
+      document.getElementById('coPerson').value = name;
+      document.getElementById('coMobile').value = mobile;
+      document.getElementById('coRelation').value = rel;
+      checkGuardianLive();
+    };
+
+    window.toggleAloneUi = () => {
+      const alone = document.getElementById('aloneCheck').checked;
+      document.getElementById('aloneFields').classList.toggle('hidden', !alone);
+      document.getElementById('guardianFields').classList.toggle('hidden', alone);
+      document.getElementById('guardianVerifyBox').classList.toggle('hidden', alone);
+      if (alone) selectedPurposeId = 'home';
+    };
+
+    window.approvePin = (inputId) => {
+      const pin = (document.getElementById(inputId).value || '').trim();
+      const mgr = state.staff.find(s => s.pin === pin && (s.role === 'Super Admin' || s.role === 'Management'));
+      if (!mgr) {
+        showToast('Invalid Management PIN. Use 1111 (Principal) or 5555 (Management).', 'red');
+        return;
+      }
+      managementApprovedBy = mgr.name;
+      showToast('Management Approval recorded by ' + mgr.name);
+      const tag = document.getElementById('aloneApprovedTag');
+      if (tag) tag.textContent = 'Approved by ' + mgr.name;
+      checkGuardianLive();
+    };
+
+    window.checkGuardianLive = () => {
+      const stu = state.students.find(s => s.id === selectedCheckoutStudentId);
+      const box = document.getElementById('guardianVerifyBox');
+      if (!stu || !box) return;
+      const name = document.getElementById('coPerson')?.value || '';
+      const mob = document.getElementById('coMobile')?.value || '';
+      const matched = matchGuardian(stu, name, mob);
+      if (matched) {
+        box.className = 'rounded-xl p-3 text-xs font-bold bg-emerald-600/15 text-emerald-700 border border-emerald-600/40';
+        box.innerHTML = `&#10003; VERIFIED AUTHORISED GUARDIAN (${matched.name} — ${matched.relationship})`;
+      } else {
+        box.className = 'rounded-xl p-3 text-xs font-bold bg-red-600/15 text-red-700 border-2 border-red-600 space-y-2';
+        box.innerHTML = `
+          <div>WARNING: THIS PERSON IS NOT AN AUTHORISED GUARDIAN. MANAGEMENT APPROVAL REQUIRED.</div>
+          ${managementApprovedBy
+            ? `<div class="text-emerald-700">&#10003; Exception Approved by: ${managementApprovedBy}</div>`
+            : `<div class="flex gap-2"><input id="unauthPin" type="password" placeholder="Principal/Mgmt PIN (1111 or 5555)" class="flex-1 rounded-lg border border-red-400 bg-white text-gray-900 px-2.5 py-1.5 text-xs" /><button onclick="approvePin('unauthPin')" class="bg-orange-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Approve</button></div>`
+          }
+        `;
+      }
+    };
+
+    function initSignaturePad() {
+      const c = document.getElementById('sigCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.strokeStyle = '#111827';
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+      sigHasInk = false;
+      let drawing = false;
+      const pt = (e) => {
+        const r = c.getBoundingClientRect();
+        const src = e.touches ? e.touches[0] : e;
+        return { x: (src.clientX - r.left) * (c.width / r.width), y: (src.clientY - r.top) * (c.height / r.height) };
+      };
+      const start = (e) => { drawing = true; sigHasInk = true; const p = pt(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      const move = (e) => { if (!drawing) return; e.preventDefault(); const p = pt(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      const end = () => { drawing = false; };
+      c.onmousedown = start; c.onmousemove = move; c.onmouseup = end; c.onmouseleave = end;
+      c.ontouchstart = start; c.ontouchmove = move; c.ontouchend = end;
+    }
+
+    window.clearSig = () => {
+      const c = document.getElementById('sigCanvas');
+      if (!c) return;
+      c.getContext('2d').clearRect(0, 0, c.width, c.height);
+      sigHasInk = false;
+    };
+
+    window.submitCheckout = () => {
+      const stu = state.students.find(s => s.id === selectedCheckoutStudentId);
+      if (!stu) return;
+      if (state.transactions.some(t => t.studentId === stu.id && !t.checkinTime)) {
+        showToast('Duplicate checkout blocked: ' + stu.name + ' is already OUTSIDE campus.', 'red');
+        return;
+      }
+      const alone = document.getElementById('aloneCheck').checked;
+      const purpose = state.purposes.find(p => p.id === (alone ? 'home' : selectedPurposeId)) || state.purposes[0];
+      let personName = 'Self (Going Home Alone)';
+      let relation = 'Going Alone';
+      let mobile = stu.mobile;
+      let isAuth = false;
+
+      if (alone) {
+        if (!document.getElementById('consentCheck').checked) {
+          showToast('Prior parental consent / school permission must be checked.', 'red');
+          return;
+        }
+        if (!managementApprovedBy) {
+          showToast('Management approval PIN (1111 or 5555) is required for Going Home Alone.', 'red');
+          return;
+        }
+        isAuth = true;
+      } else {
+        personName = (document.getElementById('coPerson').value || '').trim();
+        mobile = (document.getElementById('coMobile').value || '').trim();
+        relation = document.getElementById('coRelation').value;
+        isAuth = !!matchGuardian(stu, personName, mobile);
+        if (!isAuth && !managementApprovedBy) {
+          showToast('WARNING: THIS PERSON IS NOT AN AUTHORISED GUARDIAN. MANAGEMENT APPROVAL REQUIRED.', 'red');
+          return;
+        }
+      }
+
+      state.seq++;
+      const now = nowIst();
+      const passNo = 'ISD-' + now.toISOString().slice(0, 10).replace(/-/g, '') + '-' + String(state.seq).padStart(4, '0');
+      const isHome = purpose.isHome || alone;
+      const tx = {
+        passNo, studentId: stu.id, studentName: stu.name, roll: stu.roll, cls: stu.cls,
+        purpose: purpose.en, isHome, requiresReminder: isHome ? false : purpose.reminder,
+        relation, personName, mobile, isAuth, goingAlone: alone,
+        approvedBy: managementApprovedBy,
+        checkoutTime: now.toISOString(), checkoutLabel: fmtIst(now),
+        checkinTime: null, checkinLabel: '-',
+        checkoutStaff: currentStaff().name, checkinStaff: '',
+        hasSig: sigHasInk, pendingOffline: state.offline, overdueFlagged: false,
+      };
+      state.transactions.unshift(tx);
+      saveState();
+      selectedCheckoutStudentId = null;
+      managementApprovedBy = '';
+      showToast(state.offline ? 'Saved OFFLINE! Pass ' + passNo + ' queued for sync.' : 'Check-Out confirmed! Pass ' + passNo);
+      openPassModal(tx);
+      render();
+    };
+
+    function renderCheckin(root) {
+      const outside = state.transactions.filter(t => !t.checkinTime);
+      root.innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="text-sm font-extrabold">Student Check-In (Returning to Campus)</div>
+          ${outside.length === 0
+            ? `<div class="p-6 text-center text-xs font-bold text-emerald-600">All students are currently INSIDE CAMPUS.</div>`
+            : outside.map(tx => `
+              <div class="p-3 rounded-xl border ${isOverdue(tx) ? 'border-orange-500 border-2' : 'border-[var(--border)]'} flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs">
+                  <div class="font-extrabold text-sm">${tx.studentName} (${tx.roll}) • ${tx.purpose}</div>
+                  <div class="text-[var(--muted-foreground)]">Pass: ${tx.passNo} • With: ${tx.personName} (${tx.mobile})</div>
+                  <div class="text-[var(--muted-foreground)]">Out: ${tx.checkoutLabel}</div>
+                </div>
+                <button onclick="doCheckin('${tx.passNo}')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer">
+                  Confirm Check-In
+                </button>
+              </div>
+            `).join('')}
+        </div>
+      `;
+    }
+
+    window.doCheckin = (passNo) => {
+      const tx = state.transactions.find(t => t.passNo === passNo && !t.checkinTime);
+      if (!tx) return;
+      const now = nowIst();
+      tx.checkinTime = now.toISOString();
+      tx.checkinLabel = fmtIst(now);
+      tx.checkinStaff = currentStaff().name;
+      tx.overdueFlagged = false;
+      saveState();
+      showToast(tx.studentName + ' checked IN safely & cleared from overdue list.');
+      render();
+    };
+
+    function renderVisitors(root) {
+      const inside = state.visitors.filter(v => !v.exitTime);
+      root.innerHTML = `
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+            <div class="text-sm font-extrabold">Register Visitor Entry</div>
+            <div class="text-xs p-2.5 rounded-xl bg-blue-500/10 text-blue-700 font-semibold">
+              Meeting a student inside campus records Visitor Entry ONLY — never Student Check-Out.
+            </div>
+            <select id="vType" onchange="document.getElementById('vStudentRow').classList.toggle('hidden', this.value !== 'student');document.getElementById('vMgmtRow').classList.toggle('hidden', this.value === 'student');" class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs">
+              <option value="management">Visitor Coming to Meet Management</option>
+              <option value="student">Visitor Coming to Meet a Student</option>
+            </select>
+            <div id="vMgmtRow">
+              <select id="vPerson" class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs">
+                <option>Principal</option><option>Director</option><option>Management</option><option>Teacher</option><option>Office Staff</option><option>Other</option>
+              </select>
+            </div>
+            <div id="vStudentRow" class="hidden">
+              <select id="vStudent" class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs">
+                ${state.students.map(s => `<option value="${s.name} (${s.roll})">${s.name} (${s.roll}) - ${s.cls}</option>`).join('')}
+              </select>
+            </div>
+            <input id="vName" placeholder="Visitor Name *" class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs" />
+            <input id="vMobile" placeholder="Mobile Number *" class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs" />
+            <input id="vPurpose" placeholder="Purpose of Visit" class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs" />
+            <button onclick="addVisitor()" class="w-full bg-blue-700 text-white py-2.5 rounded-xl text-xs font-extrabold cursor-pointer">Record Visitor Entry</button>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+            <div class="text-sm font-extrabold">Visitors Inside Campus (${inside.length})</div>
+            ${inside.length === 0 ? `<div class="text-xs text-[var(--muted-foreground)] py-4">No visitors currently inside campus.</div>` :
+              inside.map(v => `
+                <div class="p-3 rounded-xl border border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+                  <div>
+                    <div class="font-extrabold">${v.name} (${v.mobile})</div>
+                    <div class="text-[var(--muted-foreground)]">Meeting: ${v.target} • ${v.purpose}</div>
+                    <div class="text-[var(--muted-foreground)]">In: ${v.entryLabel}</div>
+                  </div>
+                  <button onclick="exitVisitor('${v.id}')" class="px-3 py-1.5 rounded-lg border border-blue-600 text-blue-600 font-bold cursor-pointer">Exit</button>
+                </div>
+              `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    window.addVisitor = () => {
+      const name = (document.getElementById('vName').value || '').trim();
+      const mobile = (document.getElementById('vMobile').value || '').trim();
+      if (!name || !mobile) { showToast('Visitor Name and Mobile are required.', 'red'); return; }
+      const type = document.getElementById('vType').value;
+      const target = type === 'student' ? 'Student ' + document.getElementById('vStudent').value : document.getElementById('vPerson').value;
+      const now = nowIst();
+      state.seq++;
+      state.visitors.unshift({
+        id: 'VIS-' + state.seq, type, target, name, mobile,
+        purpose: (document.getElementById('vPurpose').value || 'Campus Visit').trim(),
+        entryLabel: fmtIst(now), exitTime: null, exitLabel: '-', staff: currentStaff().name,
+      });
+      saveState();
+      showToast('Visitor entry recorded. Student remains INSIDE campus.');
+      render();
+    };
+
+    window.exitVisitor = (id) => {
+      const v = state.visitors.find(x => x.id === id);
+      if (!v) return;
+      const now = nowIst();
+      v.exitTime = now.toISOString();
+      v.exitLabel = fmtIst(now);
+      saveState();
+      showToast('Visitor ' + v.name + ' checked out.');
+      render();
+    };
+
+    function renderOverdue(root) {
+      const overdue = state.transactions.filter(isOverdue);
+      root.innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-extrabold text-orange-600">STUDENTS NOT RETURNED BY 6:00 PM IST (${overdue.length})</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Students marked as going HOME are excluded automatically.</div>
+            </div>
+            <button onclick="simulate6Pm()" class="isd-yellow text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">Run 6:00 PM Check</button>
+          </div>
+          ${overdue.length === 0
+            ? `<div class="p-6 text-center text-xs font-bold text-emerald-600">Zero overdue students right now.</div>`
+            : overdue.map(tx => `
+              <div class="p-3 rounded-xl border-2 border-orange-500 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div>
+                  <div class="font-extrabold text-sm">${tx.studentName} (${tx.roll}, ${tx.cls})</div>
+                  <div>Purpose: <b>${tx.purpose}</b> • With: ${tx.personName} (${tx.mobile})</div>
+                  <div class="text-[var(--muted-foreground)]">Checkout: ${tx.checkoutLabel}</div>
+                </div>
+                <button onclick="doCheckin('${tx.passNo}')" class="bg-emerald-700 text-white px-3.5 py-2 rounded-xl font-bold cursor-pointer">Check-In &amp; Clear</button>
+              </div>
+            `).join('')}
+        </div>
+      `;
+    }
+
+    function renderStudents(root) {
+      root.innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-sm font-extrabold">Student Database &amp; Authorised Parents</div>
+            <input oninput="filterStuDb(this.value)" placeholder="Search Roll No, Name, Class..." class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-xs" />
+          </div>
+          <div id="stuDbList" class="space-y-2"></div>
+        </div>
+      `;
+      filterStuDb('');
+    }
+
+    window.filterStuDb = (q) => {
+      const el = document.getElementById('stuDbList');
+      if (!el) return;
+      const term = (q || '').trim().toLowerCase();
+      const rows = state.students.filter(s => !term || s.roll.toLowerCase().includes(term) || s.name.toLowerCase().includes(term) || s.cls.toLowerCase().includes(term));
+      el.innerHTML = rows.map(s => {
+        const out = state.transactions.find(t => t.studentId === s.id && !t.checkinTime);
+        const histCount = state.transactions.filter(t => t.studentId === s.id).length;
+        return `
+          <div class="p-3 rounded-xl border border-[var(--border)] text-xs space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-sm">${s.name} (${s.roll})</div>
+              <span class="px-2.5 py-0.5 rounded-full font-bold ${out ? (isOverdue(out) ? 'bg-orange-500/20 text-orange-700' : 'bg-red-500/20 text-red-700') : 'bg-emerald-600/20 text-emerald-700'}">
+                ${out ? (isOverdue(out) ? 'OVERDUE' : 'OUTSIDE') : 'INSIDE'}
+              </span>
+            </div>
+            <div class="text-[var(--muted-foreground)]">${s.cls} • ${s.hostel} • Adm: ${s.adm}</div>
+            <div>Authorised Parents: <b>${s.guardians.map(g => g.name + ' (' + g.mobile + ')').join(', ')}</b></div>
+            <div class="text-[var(--muted-foreground)]">Movement History Records: ${histCount}</div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    let lastReportExport = null;
+
+    function renderReports(root) {
+      root.innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-sm font-extrabold">Daily Student Movement Report (${state.transactions.length} records)</div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="downloadPdf()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">Download PDF</button>
+              <button onclick="downloadXls()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">Download Excel (.xls)</button>
+              <button onclick="downloadCsv()" class="isd-green text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">Download CSV</button>
+            </div>
+          </div>
+
+          ${lastReportExport ? `
+            <div class="p-3 rounded-xl bg-emerald-600/10 border border-emerald-600/40 text-xs space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-extrabold text-emerald-700">&#10003; Generated ${lastReportExport.filename} (${lastReportExport.size} bytes)</div>
+                <div class="flex flex-wrap gap-2">
+                  <a href="${lastReportExport.blobUrl}" download="${lastReportExport.filename}" class="isd-green px-3 py-1.5 rounded-lg font-bold no-underline">Save File</a>
+                  ${lastReportExport.copyText ? `<button onclick="copyLastReport()" class="px-3 py-1.5 rounded-lg border border-emerald-700 text-emerald-700 font-bold cursor-pointer">Copy Report</button>` : ''}
+                </div>
+              </div>
+              <div class="text-[var(--muted-foreground)]">
+                Report downloaded to your device's <b>Downloads</b> folder. Tap <b>Save File</b> again if your browser asks for confirmation.
+              </div>
+              ${lastReportExport.copyText ? `<textarea id="reportTextOut" readonly rows="5" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-2 font-mono text-[11px]">${lastReportExport.copyText.replace(/</g, '&lt;')}</textarea>` : ''}
+            </div>
+          ` : ''}
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-2 pr-3">#</th><th class="py-2 pr-3">Student</th><th class="py-2 pr-3">Roll</th>
+                  <th class="py-2 pr-3">Purpose</th><th class="py-2 pr-3">Accompanying</th><th class="py-2 pr-3">Out Time</th>
+                  <th class="py-2 pr-3">In Time</th><th class="py-2 pr-3">Status</th><th class="py-2">Staff</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.transactions.length === 0
+                  ? `<tr><td colspan="9" class="py-6 text-center text-[var(--muted-foreground)]">No checkout transactions yet. Try Check-Out first!</td></tr>`
+                  : state.transactions.map((t, i) => `
+                    <tr class="border-b border-[var(--border)]">
+                      <td class="py-2 pr-3">${i + 1}</td>
+                      <td class="py-2 pr-3 font-bold">${t.studentName}</td>
+                      <td class="py-2 pr-3">${t.roll}</td>
+                      <td class="py-2 pr-3">${t.purpose}</td>
+                      <td class="py-2 pr-3">${t.personName} (${t.mobile})</td>
+                      <td class="py-2 pr-3">${t.checkoutLabel}</td>
+                      <td class="py-2 pr-3">${t.checkinLabel}</td>
+                      <td class="py-2 pr-3 font-bold">${t.checkinTime ? 'INSIDE' : (isOverdue(t) ? 'OVERDUE' : 'OUTSIDE')}</td>
+                      <td class="py-2">${t.checkoutStaff}</td>
+                    </tr>
+                  `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSettings(root) {
+      root.innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 text-xs">
+          <div class="text-sm font-extrabold">Simple Settings &amp; Return Reminder Rules</div>
+          <div class="space-y-2">
+            ${state.purposes.map(p => `
+              <div class="flex items-center justify-between p-2.5 rounded-xl border border-[var(--border)]">
+                <div>
+                  <div class="font-bold">${p.en} (${p.hi})</div>
+                  <div class="text-[var(--muted-foreground)]">${p.isHome ? 'HOME automatically disables 6 PM reminder' : (p.reminder ? '6:00 PM IST Return Reminder ON' : 'Reminder OFF')}</div>
+                </div>
+                <input type="checkbox" ${p.reminder ? 'checked' : ''} ${p.isHome ? 'disabled' : ''} onchange="togglePurposeRem('${p.id}', this.checked)" />
+              </div>
+            `).join('')}
+          </div>
+          <div class="pt-2 flex gap-2">
+            <button onclick="localStorage.removeItem('${STORAGE_KEY}');state=JSON.parse(JSON.stringify(DEFAULT_STATE));render();showToast('Demo data reset.');" class="px-3 py-2 rounded-xl border border-red-600 text-red-600 font-bold cursor-pointer">Reset Demo Data</button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.togglePurposeRem = (id, checked) => {
+      const p = state.purposes.find(x => x.id === id);
+      if (p && !p.isHome) { p.reminder = checked; saveState(); render(); }
+    };
+
+    window.simulate6Pm = () => {
+      state.simHourOverride = 18;
+      let count = 0;
+      state.transactions.forEach(t => {
+        if (!t.checkinTime && t.requiresReminder && !t.isHome) {
+          t.overdueFlagged = true;
+          count++;
+        }
+      });
+      saveState();
+      showToast(count > 0 ? `6:00 PM IST Alert: ${count} student(s) NOT returned! (Home students excluded)` : '6:00 PM IST Check: Zero overdue students.', count > 0 ? 'orange' : 'green');
+      render();
+    };
+
+    window.resetClock = () => { state.simHourOverride = null; saveState(); render(); };
+    window.switchTab = (tab) => { activeTab = tab; render(); };
+
+    function triggerDownload(filename, mime, content, copyText = '') {
+      const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
+      if (lastReportExport && lastReportExport.blobUrl) {
+        try { URL.revokeObjectURL(lastReportExport.blobUrl); } catch (_) {}
+      }
+      const blobUrl = URL.createObjectURL(blob);
+      lastReportExport = { filename, size: blob.size, blobUrl, copyText };
+
+      // Trigger synchronously inside the click gesture (required by browsers)
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      showToast('Report generated: ' + filename);
+      render();
+    }
+
+    window.copyLastReport = () => {
+      const ta = document.getElementById('reportTextOut');
+      if (ta) {
+        ta.focus();
+        ta.select();
+        try {
+          if (document.execCommand('copy')) {
+            showToast('Report copied to clipboard!');
+            return;
+          }
+        } catch (_) {}
+      }
+      if (navigator.clipboard && lastReportExport && lastReportExport.copyText) {
+        navigator.clipboard.writeText(lastReportExport.copyText)
+          .then(() => showToast('Report copied to clipboard!'))
+          .catch(() => showToast('Select all in the box above and copy.', 'orange'));
+      }
+    };
+
+    function buildMinimalPdf(lines) {
+      const esc = (s) => String(s).replace(/[^\x20-\x7E]/g, '?').replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+      let stream = 'BT\n/F1 12 Tf\n36 560 Td\n15 TL\n';
+      lines.slice(0, 34).forEach((line, idx) => {
+        if (idx === 1) stream += '/F1 9 Tf\n13 TL\n';
+        stream += (idx === 0 ? '' : 'T* ') + '(' + esc(line) + ') Tj\n';
+      });
+      stream += 'ET\n';
+
+      const objs = [
+        '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+        '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+        '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n',
+        '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+        `5 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}endstream\nendobj\n`,
+      ];
+      let out = '%PDF-1.4\n';
+      const offsets = [0];
+      objs.forEach(o => { offsets.push(out.length); out += o; });
+      const xref = out.length;
+      out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i < offsets.length; i++) out += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+      out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+      return out;
+    }
+
+    window.downloadPdf = () => {
+      const dateStr = nowIst().toISOString().slice(0, 10);
+      const lines = [
+        'INTERNATIONAL SCHOOL OF DUMKA (ISD) - DAILY STUDENT MOVEMENT REPORT',
+        'Motto: Truth, Harmony & Excellence | Date: ' + dateStr + ' | Total Records: ' + state.transactions.length,
+        '----------------------------------------------------------------------------------------------------',
+      ];
+      if (state.transactions.length === 0) {
+        lines.push('No movement records recorded yet.');
+      } else {
+        state.transactions.forEach((t, i) => {
+          const st = t.checkinTime ? 'INSIDE' : (isOverdue(t) ? 'OVERDUE' : 'OUTSIDE');
+          lines.push(`#${i + 1} ${t.studentName} (${t.roll}, ${t.cls}) | ${t.purpose} | With: ${t.personName} (${t.mobile})`);
+          lines.push(`    Out: ${t.checkoutLabel} | In: ${t.checkinLabel} | Status: ${st} | Staff: ${t.checkoutStaff}`);
+        });
+      }
+      const pdfStr = buildMinimalPdf(lines);
+      triggerDownload(`ISD_Daily_Movement_Report_${dateStr}.pdf`, 'application/pdf', pdfStr, lines.join('\n'));
+    };
+
+    window.downloadCsv = () => {
+      const dateStr = nowIst().toISOString().slice(0, 10);
+      const hdr = 'Serial No,Student Name,Hostel Roll No,Class,Purpose,Accompanying,Mobile,Checkout Time,Check-in Time,Status,Staff,Approval\n';
+      const rows = state.transactions.map((t, i) => [
+        i + 1, t.studentName, t.roll, t.cls, t.purpose, t.personName, t.mobile, t.checkoutLabel, t.checkinLabel,
+        t.checkinTime ? 'INSIDE' : (isOverdue(t) ? 'OVERDUE' : 'OUTSIDE'), t.checkoutStaff, t.approvedBy || (t.isAuth ? 'Authorised' : 'Standard')
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      triggerDownload(`ISD_Daily_Movement_Report_${dateStr}.csv`, 'text/csv;charset=utf-8', hdr + rows, hdr + rows);
+    };
+
+    window.downloadXls = () => {
+      const dateStr = nowIst().toISOString().slice(0, 10);
+      const rows = state.transactions.map((t, i) =>
+        `<Row>${[i + 1, t.studentName, t.roll, t.cls, t.purpose, t.personName, t.mobile, t.checkoutLabel, t.checkinLabel, t.checkinTime ? 'INSIDE' : (isOverdue(t) ? 'OVERDUE' : 'OUTSIDE'), t.checkoutStaff]
+          .map(v => `<Cell><Data ss:Type="String">${String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</Data></Cell>`).join('')}</Row>`
+      ).join('');
+      const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="ISD Report"><Table><Row><Cell><Data ss:Type="String">S.No</Data></Cell><Cell><Data ss:Type="String">Student</Data></Cell><Cell><Data ss:Type="String">Roll</Data></Cell><Cell><Data ss:Type="String">Class</Data></Cell><Cell><Data ss:Type="String">Purpose</Data></Cell><Cell><Data ss:Type="String">Guardian</Data></Cell><Cell><Data ss:Type="String">Mobile</Data></Cell><Cell><Data ss:Type="String">Out</Data></Cell><Cell><Data ss:Type="String">In</Data></Cell><Cell><Data ss:Type="String">Status</Data></Cell><Cell><Data ss:Type="String">Staff</Data></Cell></Row>${rows}</Table></Worksheet></Workbook>`;
+      triggerDownload(`ISD_Daily_Movement_Report_${dateStr}.xls`, 'application/vnd.ms-excel', xml, xml);
+    };
+
+    document.getElementById('langBtn').onclick = () => {
+      state.lang = state.lang === 'en' ? 'hi' : 'en';
+      saveState(); render();
+    };
+    document.getElementById('staffSelect').onchange = (e) => {
+      state.currentStaffId = e.target.value;
+      saveState(); render();
+    };
+    document.getElementById('offlineBtn').onclick = () => {
+      state.offline = !state.offline;
+      if (!state.offline) {
+        let n = 0;
+        state.transactions.forEach(t => { if (t.pendingOffline) { t.pendingOffline = false; n++; } });
+        showToast('Back online! Synchronised ' + n + ' offline record(s).');
+      } else {
+        showToast('Offline Mode enabled — checkouts will queue safely.', 'orange');
+      }
+      saveState(); render();
+    };
+    document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+    render();
+    setInterval(() => {
+      const c = document.getElementById('istClock');
+      if (c) c.textContent = fmtIst(nowIst()) + (state.simHourOverride !== null ? ' [Simulated 6 PM]' : '');
+    }, 30000);
+  </script>
+</body>
+</html>
